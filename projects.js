@@ -31,8 +31,8 @@ const PROJECTS = [
   },
 
   /* ---------- Brand Identity ---------- */
-  bh("Brand Identity", "EdTech Brand Identity Design", "https://www.behance.net/gallery/257621849/EdTech-Brand-Identity-Design", "d25bd4257621849.Y3JvcCwxNDE3LDExMDksMCww.png", { featured: true }),
-  bh("Brand Identity", "Luxury Womenswear Brand Identity & Packaging", "https://www.behance.net/gallery/198541879/Luxury-Womenswear-Brand-Identity-Packaging-Design", "ba485f198541879.Y3JvcCwxNDE3LDExMDksMCww.png", { featured: true }),
+  bh("Brand Identity", "Career Vedha — EdTech Brand Identity", "https://www.behance.net/gallery/257621849/EdTech-Brand-Identity-Design", "d25bd4257621849.Y3JvcCwxNDE3LDExMDksMCww.png", { featured: true }),
+  bh("Brand Identity", "Shareek — Luxury Womenswear Identity & Packaging", "https://www.behance.net/gallery/198541879/Luxury-Womenswear-Brand-Identity-Packaging-Design", "ba485f198541879.Y3JvcCwxNDE3LDExMDksMCww.png", { featured: true }),
   bh("Brand Identity", "Ayurvedic Skincare Branding & Packaging", "https://www.behance.net/gallery/246662479/Ayurvedic-Skincare-Product-Branding-Packaging-Design", "56df87246662479.Y3JvcCwxMDA3LDc4OCwxOTcsMA.jpg", { featured: true }),
   bh("Brand Identity", "Restaurant Branding", "https://www.behance.net/gallery/207119187/Restaurant-Branding", "9f3bfb207119187.Y3JvcCwxMDkxLDg1NCw1MSww.jpg", { featured: true }),
   bh("Brand Identity", "Ayurvedic Skincare Brand Identity", "https://www.behance.net/gallery/246568553/Ayurvedic-Skincare-Brand-Identity-Packaging-Design", "146966246568553.Y3JvcCwzMzY2LDI2MzMsMCww.jpg"),
