@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project — Bobijit Barua</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="work">
+<header id="nav"></header>
+
+<main id="projectDetail">
+  <section class="page-head">
+    <div class="wrap">
+      <a href="work.html" class="eyebrow" style="color:var(--pale)">← All work · <span id="pdCat"></span></a>
+      <h1 id="pdTitle"></h1>
+      <p id="pdDesc"></p>
+      <div class="pd-meta">
+        <div><small>Client</small><b id="pdClient"></b></div>
+        <div><small>Service</small><b id="pdType"></b></div>
+        <div><small>Deliverables</small><b id="pdCount"></b></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:64px">
+    <div class="wrap"><div class="gallery" id="pdGallery"></div></div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <img alt="">
+  <button class="lb-close" aria-label="Close">✕</button>
+  <button class="lb-prev" aria-label="Previous">←</button>
+  <button class="lb-next" aria-label="Next">→</button>
+</div>
+
+<footer id="footer"></footer>
+<script src="projects.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

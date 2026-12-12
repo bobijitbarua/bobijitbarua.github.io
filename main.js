@@ -9,11 +9,12 @@ const LINKS = {
 };
 
 const page = document.body.dataset.page || "home";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 /* ---- Nav ---- */
 const navEl = document.getElementById("nav");
 if (navEl) {
-  const items = [["home","index.html","Home"],["work","work.html","Work"],["services","services.html","Services"],["contact","contact.html","Contact"]];
+  const items = [["home","index.html","Home"],["work","work.html","Work"],["services","services.html","Services"],["about","about.html","About"],["contact","contact.html","Contact"]];
   navEl.className = "nav";
   navEl.innerHTML = `
     <div class="wrap">
@@ -52,38 +53,99 @@ if (footEl) {
 }
 
 /* ---- Project cards ---- */
+const hasProjects = typeof PROJECTS !== "undefined";
+function projectHref(p) { return p.gallery ? `project.html?id=${encodeURIComponent(p.id)}` : (p.link || LINKS.behance); }
 function cardHTML(p) {
+  const ext = !p.gallery;
   return `
-  <a class="card reveal" href="${p.link || LINKS.behance}" target="_blank" rel="noopener" data-cat="${p.category}">
-    <div class="thumb">Project image
-      ${p.image ? `<img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.remove()">` : ""}
+  <a class="card reveal" href="${projectHref(p)}" ${ext ? 'target="_blank" rel="noopener"' : ""} data-cat="${esc(p.category)}">
+    <div class="thumb">
+      <img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+      <span class="badge">${ext ? "Behance ↗" : "Case study →"}</span>
     </div>
-    <span class="tag">${p.category}</span>
-    <h3>${p.title}</h3>
-    <p>${p.desc || ""}</p>
+    <span class="tag">${esc(p.category)}${p.client ? " · " + esc(p.client) : ""}</span>
+    <h3>${esc(p.title)}</h3>
   </a>`;
 }
 
+/* Home: featured */
 const featured = document.getElementById("featured");
-if (featured && typeof PROJECTS !== "undefined") {
-  const list = PROJECTS.filter(p => p.featured).slice(0, 3);
-  featured.innerHTML = (list.length ? list : PROJECTS.slice(0, 3)).map(cardHTML).join("");
+if (featured && hasProjects) {
+  featured.innerHTML = PROJECTS.filter(p => p.featured).slice(0, 6).map(cardHTML).join("");
 }
 
-const allGrid = document.getElementById("allWork");
-if (allGrid && typeof PROJECTS !== "undefined") {
-  allGrid.innerHTML = PROJECTS.map(cardHTML).join("");
-  const cats = ["All", ...new Set(PROJECTS.map(p => p.category))];
-  const f = document.getElementById("filters");
-  f.innerHTML = cats.map((c,i) => `<button class="${i===0?'on':''}" data-c="${c}">${c}</button>`).join("");
-  f.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    f.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-    allGrid.querySelectorAll(".card").forEach(card => {
-      card.style.display = (b.dataset.c === "All" || card.dataset.cat === b.dataset.c) ? "" : "none";
-    });
-  });
+/* Home: category tiles */
+const catTiles = document.getElementById("catTiles");
+if (catTiles && hasProjects) {
+  catTiles.innerHTML = CATEGORIES.map(c => {
+    const list = PROJECTS.filter(p => p.category === c);
+    if (!list.length) return "";
+    return `<a class="cat reveal" href="work.html?cat=${encodeURIComponent(c)}">
+      <img src="${esc(list[0].cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
+      <span class="cat-in"><b>${esc(c)}</b><small>${list.length} project${list.length > 1 ? "s" : ""} →</small></span>
+    </a>`;
+  }).join("");
 }
+
+/* Work page: grid + filters */
+const allGrid = document.getElementById("allWork");
+if (allGrid && hasProjects) {
+  allGrid.innerHTML = PROJECTS.map(cardHTML).join("");
+  const cats = ["All", ...CATEGORIES.filter(c => PROJECTS.some(p => p.category === c))];
+  const f = document.getElementById("filters");
+  const count = c => c === "All" ? PROJECTS.length : PROJECTS.filter(p => p.category === c).length;
+  f.innerHTML = cats.map(c => `<button data-c="${esc(c)}">${esc(c)} <em>${count(c)}</em></button>`).join("");
+  const apply = c => {
+    f.querySelectorAll("button").forEach(x => x.classList.toggle("on", x.dataset.c === c));
+    allGrid.querySelectorAll(".card").forEach(card => {
+      card.style.display = (c === "All" || card.dataset.cat === c) ? "" : "none";
+      card.classList.add("in");
+    });
+    const u = new URL(location); c === "All" ? u.searchParams.delete("cat") : u.searchParams.set("cat", c); history.replaceState(null, "", u);
+  };
+  f.addEventListener("click", e => { const b = e.target.closest("button"); if (b) apply(b.dataset.c); });
+  const start = new URLSearchParams(location.search).get("cat");
+  apply(cats.includes(start) ? start : "All");
+}
+
+/* Project detail page */
+const detail = document.getElementById("projectDetail");
+if (detail && hasProjects) {
+  const id = new URLSearchParams(location.search).get("id");
+  const p = PROJECTS.find(x => x.id === id && x.gallery);
+  if (!p) {
+    detail.innerHTML = `<div class="wrap" style="padding:120px 0;text-align:center"><h2 class="h2">Project not found</h2><p style="margin:16px 0 32px;color:var(--mid)">It may have moved.</p><a class="btn btn-primary" href="work.html">See all work →</a></div>`;
+  } else {
+    document.title = `${p.title} — Bobijit Barua`;
+    document.getElementById("pdCat").textContent = p.category;
+    document.getElementById("pdTitle").textContent = p.title;
+    document.getElementById("pdDesc").textContent = p.desc || "";
+    document.getElementById("pdClient").textContent = p.client || "—";
+    document.getElementById("pdType").textContent = p.category;
+    document.getElementById("pdCount").textContent = `${p.gallery.length} designs`;
+    const g = document.getElementById("pdGallery");
+    g.innerHTML = p.gallery.map((src, i) => `<button class="shot reveal" data-i="${i}"><img src="${esc(src)}" alt="${esc(p.title)} ${i + 1}" loading="lazy"></button>`).join("");
+    /* lightbox */
+    const lb = document.getElementById("lightbox"), lbImg = lb.querySelector("img");
+    let cur = 0;
+    const show = i => { cur = (i + p.gallery.length) % p.gallery.length; lbImg.src = p.gallery[cur]; lb.classList.add("open"); };
+    g.addEventListener("click", e => { const s = e.target.closest(".shot"); if (s) show(+s.dataset.i); });
+    lb.querySelector(".lb-close").onclick = () => lb.classList.remove("open");
+    lb.querySelector(".lb-prev").onclick = () => show(cur - 1);
+    lb.querySelector(".lb-next").onclick = () => show(cur + 1);
+    lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+    document.addEventListener("keydown", e => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") lb.classList.remove("open");
+      if (e.key === "ArrowRight") show(cur + 1);
+      if (e.key === "ArrowLeft") show(cur - 1);
+    });
+  }
+}
+
+/* Counter on stats */
+const projCount = document.getElementById("projCount");
+if (projCount && hasProjects) projCount.textContent = PROJECTS.length + "+";
 
 /* ---- Contact form → opens email app with the message filled in ---- */
 const form = document.getElementById("contactForm");
@@ -98,5 +160,5 @@ if (form) {
 }
 
 /* ---- Reveal on scroll ---- */
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .08 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
