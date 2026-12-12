@@ -24,10 +24,10 @@ const PROJECTS = [
     category: "Social Media",
     client: "Plusnet Communication (ISP)",
     desc: "Monthly social media campaigns for an internet service provider in Chittagong — package launches, area expansion, product features and seasonal creatives.",
-    cover: "work/plusnet/speed-package.webp",
+    cover: "work/plusnet-speed-package.webp",
     featured: true,
     gallery: ["speed-package","packages","halishahar","oxygen","mini-package","freelancer","career-200mbps","all-in-one","cloud-storage","retro-package","vice-city","music","speed-tips","story-100mbps"]
-      .map(n => `work/plusnet/${n}.webp`)
+      .map(n => `work/plusnet-${n}.webp`)
   },
 
   /* ---------- Brand Identity ---------- */
