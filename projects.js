@@ -17,19 +17,27 @@ const bh = (category, title, link, cover, extra = {}) =>
   ({ category, title, link, cover: cover.startsWith("http") ? cover : CDN + cover, ...extra });
 
 const PROJECTS = [
-  /* ---------- Local case study (own images) ---------- */
+  /* ---------- Top: full branding case studies (own images) ---------- */
   {
-    id: "plusnet",
-    title: "Plusnet Communication — Social Media Campaign",
-    category: "Social Media",
-    client: "Plusnet Communication (ISP)",
-    desc: "Monthly social media campaigns for an internet service provider in Chittagong — package launches, area expansion, product features and seasonal creatives.",
-    cover: "work/plusnet-speed-package.webp",
+    id: "bd-wash",
+    title: "BD Wash — Laundry Brand Identity",
+    category: "Brand Identity",
+    client: "BD Wash",
+    desc: "Complete brand identity for a laundry & dry-cleaning service in Dhaka — logo, signboard and a full set of social media designs.",
+    cover: "work/bdwash-logo.webp",
     featured: true,
-    gallery: ["speed-package","packages","halishahar","oxygen","mini-package","freelancer","career-200mbps","all-in-one","cloud-storage","retro-package","vice-city","music","speed-tips","story-100mbps"]
-      .map(n => `work/plusnet-${n}.webp`)
+    gallery: ["logo","signboard","logo-2","post-1","post-2","post-5","post-3","post-4","post-13","post-6","post-7","post-9","post-10","eid"].map(n => `work/bdwash-${n}.webp`)
   },
-
+  {
+    id: "exclusive-world",
+    title: "Exclusive World — Attar & Perfume Brand",
+    category: "Brand Identity",
+    client: "Exclusive World",
+    desc: "Logo, brand identity and product social media content for a luxury attar & perfume brand.",
+    cover: "work/ew-2.webp",
+    featured: true,
+    gallery: ["logo","bottle","2","1","10","3","4","5","6","7","8","9"].map(n => `work/ew-${n}.webp`)
+  },
   /* ---------- Brand Identity ---------- */
   bh("Brand Identity", "Career Vedha — EdTech Brand Identity", "https://www.behance.net/gallery/257621849/EdTech-Brand-Identity-Design", "d25bd4257621849.Y3JvcCwxNDE3LDExMDksMCww.png", { featured: true }),
   bh("Brand Identity", "Shareek — Luxury Womenswear Identity & Packaging", "https://www.behance.net/gallery/198541879/Luxury-Womenswear-Brand-Identity-Packaging-Design", "ba485f198541879.Y3JvcCwxNDE3LDExMDksMCww.png", { featured: true }),
@@ -38,8 +46,19 @@ const PROJECTS = [
   bh("Brand Identity", "Ayurvedic Skincare Brand Identity", "https://www.behance.net/gallery/246568553/Ayurvedic-Skincare-Brand-Identity-Packaging-Design", "146966246568553.Y3JvcCwzMzY2LDI2MzMsMCww.jpg"),
   bh("Brand Identity", "Internet Service Provider Branding", "https://www.behance.net/gallery/227387671/Branding-I-Internet-service-provider", "177a9f227387671.Y3JvcCwxOTE3LDE1MDAsMzMsMA.jpg"),
 
+  /* ---------- Plusnet (own images) ---------- */
+  {
+    id: "plusnet",
+    title: "Plusnet Communication — Social Media Campaign",
+    category: "Social Media",
+    client: "Plusnet Communication (ISP)",
+    desc: "Monthly social media campaigns for an internet service provider in Chittagong — package launches, area expansion, product features and seasonal creatives.",
+    cover: "work/plusnet-freelancer.webp",
+    gallery: ["freelancer","packages","halishahar","oxygen","mini-package","career-200mbps","all-in-one","cloud-storage","retro-package","vice-city","speed-tips","story-100mbps"]
+      .map(n => `work/plusnet-${n}.webp`)
+  },
+
   /* ---------- Social Media ---------- */
-  bh("Social Media", "Laundry Business Social Media", "https://www.behance.net/gallery/237100531/Social-Media-Design-for-laundry-business", "882e52237100531.Y3JvcCwxNDAwLDEwOTUsMCwxNTI.jpg", { featured: true }),
   bh("Social Media", "Perfume Brand Social Media Posts", "https://www.behance.net/gallery/245179981/Perfume-Brand-social-media-post-design", "079684245179981.Y3JvcCwxMDgwLDg0NCwwLDE4OQ.jpg"),
   bh("Social Media", "Perfume Company Social Media", "https://www.behance.net/gallery/237092425/Social-media-design-for-a-perfume-company", "0eff9a237092425.Y3JvcCwxMDgwLDg0NCwwLDExNw.jpg"),
   bh("Social Media", "Furniture Social Media Posts", "https://www.behance.net/gallery/236920769/Social-media-post-design-for-furniture", "a78748236920769.Y3JvcCwxMDgwLDg0NCwwLDUw.jpg"),
