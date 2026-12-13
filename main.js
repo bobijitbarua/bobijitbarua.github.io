@@ -143,6 +143,13 @@ if (detail && hasProjects) {
   }
 }
 
+/* Clients logo grid */
+const clientGrid = document.getElementById("clientGrid");
+if (clientGrid && typeof CLIENTS !== "undefined" && CLIENTS.length) {
+  clientGrid.innerHTML = CLIENTS.map(c => `<div class="client reveal" title="${esc(c.name)}"><img src="${esc(c.logo)}" alt="${esc(c.name)} logo" loading="lazy"></div>`).join("");
+  document.getElementById("clientsSec").hidden = false;
+}
+
 /* Counter on stats */
 const projCount = document.getElementById("projCount");
 if (projCount && hasProjects) projCount.textContent = PROJECTS.length + "+";
