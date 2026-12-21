@@ -18,7 +18,7 @@ if (navEl) {
   navEl.className = "nav";
   navEl.innerHTML = `
     <div class="wrap">
-      <a href="index.html" class="logo"><span class="mark">BB</span>Bobijit Barua</a>
+      <a href="index.html" class="logo"><span class="mark"><img src="logo.svg" alt="" width="20" height="28"></span>Bobijit Barua</a>
       <nav class="nav-links" id="navLinks">
         ${items.map(([k,h,t]) => `<a href="${h}" class="${k===page?'active':''}">${t}</a>`).join("")}
       </nav>
@@ -40,7 +40,7 @@ if (footEl) {
       </div>
       <hr>
       <div class="foot-bottom">
-        <a href="index.html" class="logo"><span class="mark">BB</span>Bobijit Barua</a>
+        <a href="index.html" class="logo"><span class="mark"><img src="logo.svg" alt="" width="20" height="28"></span>Bobijit Barua</a>
         <div class="socials">
           <a href="${LINKS.behance}" target="_blank" rel="noopener">Behance</a>
           <a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
