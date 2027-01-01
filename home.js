@@ -42,10 +42,18 @@
   const counters = $$("[data-count]");
   const cio = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting) return;
-    const el = en.target, end = +el.dataset.count, t0 = performance.now(), dur = 1600;
-    const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step); cio.unobserve(el);
-  }), { threshold: .5 });
+    const el = en.target, end = +el.dataset.count;
+    /* visible steps: 1,2,3…7 · 10,20…100 · 5,10…75 */
+    const inc = end <= 12 ? 1 : end % 10 === 0 ? 10 : end % 5 === 0 ? 5 : Math.ceil(end / 10);
+    const steps = Math.ceil(end / inc), tick = Math.max(90, Math.min(160, 1400 / steps));
+    let v = 0; el.textContent = "0";
+    const id = setInterval(() => {
+      v = Math.min(end, v + inc); el.textContent = v;
+      el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+      if (v >= end) clearInterval(id);
+    }, tick);
+    cio.unobserve(el);
+  }), { threshold: .6 });
   counters.forEach(c => cio.observe(c));
 
   /* ---- Coverflow builder ---- */
@@ -56,6 +64,18 @@
     if (src.startsWith("cat:")) {
       items = P.filter(p => p.category === src.slice(4)).slice(0, limit)
         .map(p => ({ img: p.cover, title: p.title, sub: p.client || p.category, href: href(p), ext: !p.gallery }));
+    } else if (src === "posts") {
+      const POSTS = [
+        ["plusnet-freelancer", "Freelancer Package", "Plusnet Communication"], ["ew-2", "Exclusive World", "Perfume brand"],
+        ["plusnet-packages", "Internet Packages", "Plusnet Communication"], ["bdwash-post-1", "BD Wash", "Laundry service"],
+        ["plusnet-oxygen", "Oxygen Campaign", "Plusnet Communication"], ["ew-5", "Exclusive World", "Perfume brand"],
+        ["plusnet-halishahar", "Halishahar Launch", "Plusnet Communication"], ["bdwash-post-3", "BD Wash", "Laundry service"],
+        ["plusnet-career-200mbps", "Career 200 Mbps", "Plusnet Communication"], ["ew-7", "Exclusive World", "Perfume brand"],
+        ["plusnet-all-in-one", "All-in-One Package", "Plusnet Communication"], ["bdwash-eid", "Eid Greeting", "BD Wash"],
+        ["plusnet-vice-city", "Vice City Offer", "Plusnet Communication"], ["plusnet-retro-package", "Retro Package", "Plusnet Communication"]
+      ];
+      const link = t => /plusnet/.test(t) ? "project.html?id=plusnet" : /ew-/.test(t) ? "project.html?id=exclusive-world" : "project.html?id=bd-wash";
+      items = POSTS.map(([f, t, c]) => ({ img: `work/${f}.webp`, title: t, sub: c, href: link(f), ext: false }));
     } else if (src.startsWith("videos:")) {
       items = V.filter(v => v.group === src.slice(7)).map(v => ({ video: v.src, img: v.poster, title: v.title, sub: v.client, tag: v.tag }));
     }
@@ -75,7 +95,8 @@
     let cur = 0, timer = null, hover = false, inView = false;
     const mobile = () => innerWidth < 760;
     function render() {
-      const gap = isVid ? (mobile() ? 150 : 230) : (mobile() ? 150 : 300);
+      const portrait = root.classList.contains("flow-portrait");
+      const gap = isVid ? (mobile() ? 150 : 230) : portrait ? (mobile() ? 140 : 240) : (mobile() ? 150 : 300);
       cards.forEach((c, i) => {
         let o = i - cur; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
         const a = Math.abs(o);
@@ -130,34 +151,47 @@
 
   /* ---- Website design stack ---- */
   const WEBS = [
-    { img: "work/web-nike-airmax.webp", title: "Nike Air Max — Landing Page", year: "Concept", desc: "A bold product landing page concept for the Nike Air Max 90 — big type, floating glass spheres and a clean shop flow.", tags: ["Figma", "Landing page", "E-commerce"], link: "https://www.behance.net/gallery/256053747/Nike-Air-Max-Landing-Page-Concept-redesign" },
-    { img: "https://mir-s3-cdn-cf.behance.net/projects/808/3b0e23197036131.Y3JvcCwzODM1LDMwMDAsNTc5LDA.jpg", title: "Business Website UI/UX", year: "Client work", desc: "Website UI/UX design with a clear structure, strong hero section and easy navigation for a growing business.", tags: ["Figma", "UI/UX", "Business site"], link: "https://www.behance.net/gallery/197036131/Website-UIUX-design" },
-    { img: "work/web-portfolio.webp", title: "Bobijit Barua — Portfolio", year: "2027 · Live", desc: "This website — designed in Figma and built from scratch: motion hero, 3D carousels, video sections and case studies.", tags: ["Figma", "HTML/CSS/JS", "GitHub Pages"], link: "index.html" }
+    { img: "work/web-khawaja.webp", tall: true, url: "khawajainternational.com", title: "Khawaja International — E-commerce", year: "Client work", desc: "An online shop for industrial sewing machines — bold blue branding, product grids, feature banners and a community section.", tags: ["Figma", "E-commerce", "UI/UX"], link: "work.html?cat=UI%2FUX%20%26%20Web" },
+    { img: "work/web-mudrangkon.webp", tall: true, url: "mudrangkon.com", title: "Mudrangkon — Advertising Agency", year: "Agency website", desc: "A creative agency site with a cinematic hero, filterable recent works and a client logo wall.", tags: ["Figma", "Agency", "Portfolio"], link: "work.html?cat=UI%2FUX%20%26%20Web" },
+    { img: "work/web-nike-airmax.webp", url: "nike-airmax-concept", title: "Nike Air Max — Landing Page", year: "Concept", desc: "A bold product landing page concept for the Nike Air Max 90 — big type, floating glass spheres and a clean shop flow.", tags: ["Figma", "Landing page", "Concept"], link: "https://www.behance.net/gallery/256053747/Nike-Air-Max-Landing-Page-Concept-redesign" }
   ];
   const stack = $("#webStack");
   if (stack) {
-    stack.innerHTML = WEBS.map(w => `
+    stack.innerHTML = WEBS.map((w, i) => `
       <article class="wcard reveal">
-        <div class="w-visual"><div class="laptop"><div class="screen"><img class="${w.tall ? "tall" : ""}" src="${E(w.img)}" alt="${E(w.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.wcard').remove()"></div><div class="base"></div></div></div>
+        <div class="w-visual">
+          <div class="device">
+            <div class="browser">
+              <div class="bbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">🔒 ${E(w.url)}</span></div>
+              <div class="bview ${w.tall ? "tall" : ""}" data-cursor="${w.tall ? "Scroll" : "View"}"><img src="${E(w.img)}" alt="${E(w.title)}" loading="lazy" onerror="this.closest('.wcard').remove()"></div>
+            </div>
+            <div class="stand"></div>
+          </div>
+          <span class="w-num">0${i + 1}</span>
+        </div>
         <div class="w-info"><a class="w-badge" href="${E(w.link)}" ${w.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} data-cursor="Open">View</a>
           <small>${E(w.year)}</small><h3>${E(w.title)}</h3><p>${E(w.desc)}</p>
           <div class="chips-s">${w.tags.map(t => `<span>${E(t)}</span>`).join("")}</div>
           <a class="btn btn-primary" href="${E(w.link)}" ${w.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>View project ↗</a>
         </div>
       </article>`).join("");
-    /* tall screenshots scroll on hover */
-    $$(".screen img.tall", stack).forEach(img => img.addEventListener("load", () => {
-      const s = img.parentElement; const shift = s.clientHeight - img.clientHeight; img.style.setProperty("--shift", `${Math.min(0, shift)}px`);
-    }));
+    /* tall pages: scroll the full design on hover (desktop) or when in view (touch) */
+    $$(".bview.tall", stack).forEach(view => {
+      const img = $("img", view);
+      const set = () => { const shift = view.clientHeight - img.clientHeight; view.style.setProperty("--shift", `${Math.min(0, shift)}px`); view.style.setProperty("--dur", `${Math.max(6, -shift / 180)}s`); };
+      img.complete ? set() : img.addEventListener("load", set); addEventListener("resize", set);
+      if (touch) new IntersectionObserver(es => view.classList.toggle("run", es[0].intersectionRatio > .6), { threshold: [0, .6, 1] }).observe(view);
+    });
   }
 
-  /* ---- AI phones ---- */
-  const phones = $("#aiVideos");
-  if (phones) {
-    phones.innerHTML = V.filter(v => v.group === "ai").map(v => `
+  /* ---- Phone video rows (AI + UGC) ---- */
+  $$(".phones[data-group]").forEach(phones => {
+    const list = V.filter(v => v.group === phones.dataset.group);
+    if (!list.length) { phones.closest(".show")?.remove(); return; }
+    phones.innerHTML = list.map(v => `
       <div class="phone reveal">
         <div class="pv"><video muted loop playsinline preload="none" poster="${E(v.poster)}" data-src="${E(v.src)}"></video><span class="play-ico"></span><button class="expand">Sound ⤢</button></div>
-        <div class="pinfo"><b>${E(v.title)}</b><small>${E(v.client)}</small><em>● ${E(v.tag)}</em></div>
+        <div class="pinfo"><b title="${E(v.title)}">${E(v.title)}</b><small>${E(v.client)}</small><em>● ${E(v.tag)}</em></div>
       </div>`).join("");
     $$(".phone", phones).forEach(ph => {
       const v = $("video", ph), pv = $(".pv", ph);
@@ -168,7 +202,7 @@
       $(".expand", ph).addEventListener("click", e => { e.stopPropagation(); openVideo(v.dataset.src); });
       pv.addEventListener("click", () => openVideo(v.dataset.src));
     });
-  }
+  });
 
   /* ---- Video modal ---- */
   const vm = $("#vmodal"), vmv = vm && $("video", vm);

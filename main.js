@@ -168,6 +168,7 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
   const dot = document.createElement("div"), ring = document.createElement("div");
   dot.className = "cur-dot"; ring.className = "cur-ring"; ring.innerHTML = "<b></b>";
   document.body.append(dot, ring);
+  document.documentElement.classList.add("has-cur");
   let mx = -100, my = -100, rx = -100, ry = -100;
   addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; document.body.classList.add("cur-on"); dot.style.transform = `translate(${mx}px,${my}px)`; }, { passive: true });
   document.addEventListener("mouseleave", () => document.body.classList.remove("cur-on"));

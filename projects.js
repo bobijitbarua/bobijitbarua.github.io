@@ -127,7 +127,7 @@ const PROJECTS = [
 
 /* videos from videos.js also show on the Work page */
 if (typeof VIDEOS !== "undefined") {
-  VIDEOS.forEach(v => PROJECTS.push({ title: v.title, client: v.client, category: v.group === "ai" ? "AI Video & UGC" : "Motion", cover: v.poster, link: v.src, video: true }));
+  VIDEOS.forEach(v => PROJECTS.push({ title: v.title, client: v.client, category: v.group === "ai" ? "AI Video" : v.group === "ugc" ? "UGC & Promo Ads" : "Motion", cover: v.poster, link: v.src, video: true }));
 }
 
-const CATEGORIES = ["Brand Identity", "Social Media", "Print & Packaging", "Logo Design", "UI/UX & Web", "Motion", "AI Video & UGC"];
+const CATEGORIES = ["Brand Identity", "Social Media", "Print & Packaging", "Logo Design", "UI/UX & Web", "Motion", "AI Video", "UGC & Promo Ads"];
