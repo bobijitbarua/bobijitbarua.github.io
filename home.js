@@ -151,37 +151,24 @@
 
   /* ---- Website design stack ---- */
   const WEBS = [
-    { img: "work/web-khawaja.webp", tall: true, url: "khawajainternational.com", title: "Khawaja International — E-commerce", year: "Client work", desc: "An online shop for industrial sewing machines — bold blue branding, product grids, feature banners and a community section.", tags: ["Figma", "E-commerce", "UI/UX"], link: "work.html?cat=UI%2FUX%20%26%20Web" },
-    { img: "work/web-mudrangkon.webp", tall: true, url: "mudrangkon.com", title: "Mudrangkon — Advertising Agency", year: "Agency website", desc: "A creative agency site with a cinematic hero, filterable recent works and a client logo wall.", tags: ["Figma", "Agency", "Portfolio"], link: "work.html?cat=UI%2FUX%20%26%20Web" },
-    { img: "work/web-nike-airmax.webp", url: "nike-airmax-concept", title: "Nike Air Max — Landing Page", year: "Concept", desc: "A bold product landing page concept for the Nike Air Max 90 — big type, floating glass spheres and a clean shop flow.", tags: ["Figma", "Landing page", "Concept"], link: "https://www.behance.net/gallery/256053747/Nike-Air-Max-Landing-Page-Concept-redesign" }
+    { img: "work/web-khawaja.webp", mock: "work/mock-khawaja.webp", tall: true, url: "khawajainternational.com", title: "Khawaja International — E-commerce", year: "Client work", desc: "An online shop for industrial sewing machines — bold blue branding, product grids, feature banners and a community section.", tags: ["Figma", "E-commerce", "UI/UX"], link: "work.html?cat=UI%2FUX%20%26%20Web" },
+    { img: "work/web-mudrangkon.webp", mock: "work/mock-mudrangkon.webp", tall: true, url: "mudrangkon.com", title: "Mudrangkon — Advertising Agency", year: "Agency website", desc: "A creative agency site with a cinematic hero, filterable recent works and a client logo wall.", tags: ["Figma", "Agency", "Portfolio"], link: "work.html?cat=UI%2FUX%20%26%20Web" },
+    { img: "work/web-nike-airmax.webp", mock: "work/mock-nike.webp", url: "nike-airmax-concept", title: "Nike Air Max — Landing Page", year: "Concept", desc: "A bold product landing page concept for the Nike Air Max 90 — big type, floating glass spheres and a clean shop flow.", tags: ["Figma", "Landing page", "Concept"], link: "https://www.behance.net/gallery/256053747/Nike-Air-Max-Landing-Page-Concept-redesign" }
   ];
   const stack = $("#webStack");
   if (stack) {
     stack.innerHTML = WEBS.map((w, i) => `
       <article class="wcard reveal">
-        <div class="w-visual">
-          <div class="device">
-            <div class="browser">
-              <div class="bbar"><span class="dots"><i></i><i></i><i></i></span><span class="url">🔒 ${E(w.url)}</span></div>
-              <div class="bview ${w.tall ? "tall" : ""}" data-cursor="${w.tall ? "Scroll" : "View"}"><img src="${E(w.img)}" alt="${E(w.title)}" loading="lazy" onerror="this.closest('.wcard').remove()"></div>
-            </div>
-            <div class="stand"></div>
-          </div>
+        <a class="w-visual w-mock" href="${E(w.img)}" target="_blank" rel="noopener" data-cursor="Full page">
+          <img src="${E(w.mock)}" alt="${E(w.title)} website mockup" loading="lazy" onerror="this.closest('.wcard').remove()">
           <span class="w-num">0${i + 1}</span>
-        </div>
+        </a>
         <div class="w-info"><a class="w-badge" href="${E(w.link)}" ${w.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} data-cursor="Open">View</a>
           <small>${E(w.year)}</small><h3>${E(w.title)}</h3><p>${E(w.desc)}</p>
           <div class="chips-s">${w.tags.map(t => `<span>${E(t)}</span>`).join("")}</div>
           <a class="btn btn-primary" href="${E(w.link)}" ${w.link.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>View project ↗</a>
         </div>
       </article>`).join("");
-    /* tall pages: scroll the full design on hover (desktop) or when in view (touch) */
-    $$(".bview.tall", stack).forEach(view => {
-      const img = $("img", view);
-      const set = () => { const shift = view.clientHeight - img.clientHeight; view.style.setProperty("--shift", `${Math.min(0, shift)}px`); view.style.setProperty("--dur", `${Math.max(6, -shift / 180)}s`); };
-      img.complete ? set() : img.addEventListener("load", set); addEventListener("resize", set);
-      if (touch) new IntersectionObserver(es => view.classList.toggle("run", es[0].intersectionRatio > .6), { threshold: [0, .6, 1] }).observe(view);
-    });
   }
 
   /* ---- Phone video rows (AI + UGC) ---- */
