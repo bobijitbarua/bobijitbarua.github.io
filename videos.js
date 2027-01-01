@@ -8,6 +8,7 @@ const VIDEOS = [
   /* ---------- AI Video & UGC ---------- */
   { id: "ai-white-chamcham",   group: "ai", title: "White Cham Cham", client: "Petuk Panda", tag: "AI Product Film" },
   { id: "ai-spicy-noodles",    group: "ai", title: "Spicy Noodles", client: "Petuk Panda", tag: "AI Food Ad" },
+  { id: "ugc-digital-marketing", group: "ugc", title: "Digital Marketing UGC Ad", client: "UGC Creator Ad", tag: "UGC Ad" },
   { id: "ai-plusnet-family",   group: "ugc", title: "Internet for the Whole Family", client: "Plusnet Communication", tag: "AI Visuals + Voiceover" },
   { id: "ai-plusnet-surprise", group: "ai", title: "Surprise Package Reveal", client: "Plusnet Communication", tag: "AI Launch Reel" },
   { id: "ai-plusnet-2027",     group: "ai", title: "Happy New Year 2027", client: "Plusnet Communication", tag: "AI Festive Reel" },
