@@ -189,7 +189,7 @@
     const list = V.filter(v => v.group === phones.dataset.group);
     if (!list.length) { phones.closest(".show")?.remove(); return; }
     phones.innerHTML = list.map(v => `
-      <div class="phone reveal">
+      <div class="phone">
         <div class="pv"><video muted loop playsinline preload="none" poster="${E(v.poster)}" data-src="${E(v.src)}"></video><span class="play-ico"></span><button class="expand">Sound ⤢</button></div>
         <div class="pinfo"><b title="${E(v.title)}">${E(v.title)}</b><small>${E(v.client)}</small><em>● ${E(v.tag)}</em></div>
       </div>`).join("");

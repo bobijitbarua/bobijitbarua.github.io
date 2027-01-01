@@ -2,13 +2,13 @@
    ভিডিও লিস্ট — নতুন ভিডিও যোগ করতে:
    1) ভিডিও (MP4, ২৫MB-এর কম) GitHub-এ video ফোল্ডারে আপলোড করুন
    2) নিচে একটা ব্লক কপি করে নাম বদলান
-   group: "ai" = AI Video, "ugc" = UGC & Promo Ads, "motion" = Motion & Reels অংশ
+   group: "ai" = AI Video, "ugc" = UGC & Voiceover Ads, "motion" = Motion & Reels অংশ
    ========================================================= */
 const VIDEOS = [
   /* ---------- AI Video & UGC ---------- */
   { id: "ai-white-chamcham",   group: "ai", title: "White Cham Cham", client: "Petuk Panda", tag: "AI Product Film" },
   { id: "ai-spicy-noodles",    group: "ai", title: "Spicy Noodles", client: "Petuk Panda", tag: "AI Food Ad" },
-  { id: "ai-plusnet-family",   group: "ugc", title: "Internet for the Whole Family", client: "Plusnet Communication", tag: "Voiced Promo Ad" },
+  { id: "ai-plusnet-family",   group: "ugc", title: "Internet for the Whole Family", client: "Plusnet Communication", tag: "AI Visuals + Voiceover" },
   { id: "ai-plusnet-surprise", group: "ai", title: "Surprise Package Reveal", client: "Plusnet Communication", tag: "AI Launch Reel" },
   { id: "ai-plusnet-2027",     group: "ai", title: "Happy New Year 2027", client: "Plusnet Communication", tag: "AI Festive Reel" },
 
