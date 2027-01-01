@@ -183,6 +183,26 @@ body.home{background:var(--night)}
   .logo-lane a{width:240px}
   .ticker-track span{font-size:12px}
   .bg-word{font-size:34vw}
+  /* mobile polish */
+  .show{padding:64px 0 24px}
+  .show-head h2{font-size:34px}
+  .show-desc{font-size:15px}
+  .flow{margin-top:28px;height:300px}
+  .flow-video{height:500px}
+  .flow-portrait{height:430px}
+  .phones{margin-top:28px;gap:14px;padding:6px 24px 20px}
+  .phone{flex-basis:200px;border-radius:22px;padding:6px}
+  .phone .pv{border-radius:17px}
+  .phone .pinfo{height:90px;padding:12px 8px 8px}
+  .phone .pinfo b{font-size:15px}
+  .stack{margin-top:32px;gap:22px}
+  .wcard{position:relative;top:auto!important;padding:10px;border-radius:22px;gap:10px}
+  .w-visual{min-height:0;padding:34px 16px 26px}
+  .device{transform:none}
+  .w-num{font-size:44px}
+  .w-info{padding:22px 18px}
+  .w-info h3{font-size:22px}
+  .w-badge{width:56px;height:56px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .ticker-track,.tool-track,.lane-track{animation:none}

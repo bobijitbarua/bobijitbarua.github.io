@@ -264,7 +264,13 @@ html.has-cur input,html.has-cur textarea{cursor:text!important}
   .client img{max-height:48px}
   .year-num{font-size:44px}
   .tl{flex-direction:column;align-items:flex-start}
-  .section{padding:80px 0}
+  .section{padding:64px 0}
+  .services{grid-template-columns:1fr 1fr;gap:12px}
+  .svc{padding:20px 16px;border-radius:18px}
+  .svc .num{width:38px;height:38px;border-radius:10px;font-size:14px;margin-bottom:12px}
+  .svc h3{font-size:16px}
+  .svc p{font-size:13px}
+  .svc-wide,.svc:last-child:nth-child(odd){grid-column:1/-1}
   .banner{padding:32px 28px}
   .form{padding:28px}
 }
