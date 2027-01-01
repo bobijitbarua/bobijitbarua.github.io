@@ -34,8 +34,8 @@ a{color:inherit;text-decoration:none}
 .nav{position:sticky;top:0;z-index:50;background:var(--night);border-bottom:1px solid rgba(255,255,255,.1)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
 .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;color:#fff}
-.logo .mark{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:0 6px 18px -8px rgba(30,94,255,.6)}
-.logo .mark img{height:28px;width:auto;display:block;transform:translateX(2px)}
+.logo .mark{width:44px;height:44px;border-radius:7.5%;overflow:hidden;display:block;flex-shrink:0;box-shadow:0 6px 18px -8px rgba(30,94,255,.6)}
+.logo .mark img{width:100%;height:100%;display:block}
 .nav-links{display:flex;gap:44px}
 .nav-links a{color:var(--ice);opacity:.75;font-weight:500;transition:opacity .2s}
 .nav-links a:hover,.nav-links a.active{opacity:1;color:#fff}
@@ -145,7 +145,7 @@ a{color:inherit;text-decoration:none}
 .cta p{opacity:.85;font-size:20px;margin-top:12px}
 .footer hr{border:0;height:1px;background:rgba(255,255,255,.2);margin:64px 0 32px}
 .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.foot-bottom .mark{background:#fff;color:var(--blue)}
+.foot-bottom .mark{box-shadow:none}
 .socials{display:flex;gap:12px;flex-wrap:wrap}
 .socials a{border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;transition:background .2s}
 .socials a:hover{background:rgba(255,255,255,.12)}
@@ -216,6 +216,21 @@ a{color:inherit;text-decoration:none}
 .client:hover img,.client:focus-within img{filter:none;opacity:1}
 @media (hover:none){.client img{filter:none;opacity:1}}
 .svc-wide{grid-column:1/-1}
+
+/* ---------- Glass cursor (all pages, desktop only) ---------- */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .3s}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:#fff;mix-blend-mode:difference}
+.cur-ring{width:44px;height:44px;margin:-22px 0 0 -22px;border:1.5px solid rgba(169,193,255,.65);background:rgba(30,94,255,.08);
+  backdrop-filter:blur(3px) saturate(160%);-webkit-backdrop-filter:blur(3px) saturate(160%);
+  box-shadow:0 0 18px rgba(30,94,255,.35),inset 0 0 10px rgba(255,255,255,.12);
+  display:grid;place-items:center;transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s,opacity .3s}
+.cur-ring b{font:700 11px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s}
+.cur-on .cur-dot,.cur-on .cur-ring{opacity:1}
+.cur-hover .cur-ring{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(30,94,255,.22);border-color:rgba(255,255,255,.8)}
+.cur-label .cur-ring{width:86px;height:86px;margin:-43px 0 0 -43px;background:rgba(30,94,255,.85);border-color:transparent}
+.cur-label .cur-ring b{opacity:1}
+.cur-label .cur-dot{opacity:0}
+@media (hover:none),(pointer:coarse){.cur-dot,.cur-ring{display:none}}
 
 /* reveal animation */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}

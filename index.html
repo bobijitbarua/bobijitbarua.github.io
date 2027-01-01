@@ -4,28 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bobijit Barua — Portfolio 2027 · Senior Graphic &amp; Brand Designer</title>
-<meta name="description" content="Bobijit Barua is a Senior Graphic & Brand Designer with 7+ years of experience in logo design, brand identity and social media design.">
+<meta name="description" content="Bobijit Barua is a Senior Graphic & Brand Designer from Bangladesh with 7+ years of experience in brand identity, logo design, social media creatives, print & packaging, motion and AI video.">
+<meta property="og:title" content="Bobijit Barua — Senior Graphic & Brand Designer">
+<meta property="og:image" content="https://bobijitbarua.github.io/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body data-page="home">
+<body data-page="home" class="home">
 <header id="nav"></header>
 
-<section class="hero">
-  <div class="hero-title">PORTFOLIO</div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-title" aria-label="Portfolio"><span class="split">PORTFOLIO</span></div>
   <div class="year"><span class="year-line"></span><span class="year-num">2027</span><span class="year-tag">Edition</span></div>
-  <div class="portrait">
+  <div class="portrait" id="portrait">
     <span>Your cut-out photo<br>(me.webp)</span>
     <img src="me.webp" alt="Bobijit Barua" onerror="this.remove()">
   </div>
   <div class="hero-left">
     <div class="eyebrow-sp">SENIOR</div>
     <h1>GRAPHIC &amp; BRAND<br>DESIGNER</h1>
-    <p>I help businesses build brands people remember — logos, identities and social media design.</p>
-    <a href="work.html" class="btn btn-ghost">VIEW MY WORK &nbsp;→</a>
+    <p>I help businesses build brands people remember — logos, identities, social media, motion and AI video.</p>
+    <a href="#work" class="btn btn-ghost" data-cursor="View">VIEW MY WORK &nbsp;→</a>
     <div class="sign">Bobijit <em>Barua</em></div>
   </div>
   <div class="hero-right">
@@ -33,34 +38,103 @@
     <div class="loc"><span>BASED IN BANGLADESH<br>WORKING WORLDWIDE</span><span class="globe">◎</span></div>
     <span class="status"><i></i>Available for freelance</span>
   </div>
+  <a href="#work" class="scroll-hint" aria-label="Scroll down"><span></span></a>
 </section>
 
-<section class="stats">
-  <div class="wrap">
-    <div class="stat"><b>7+</b><span>Years of design experience</span></div>
-    <div class="stat"><b>100+</b><span>Brands &amp; companies served</span></div>
-    <div class="stat"><b id="projCount">60+</b><span>Published projects</span></div>
-    <div class="stat"><b>Global</b><span>Clients in Bangladesh &amp; abroad</span></div>
+<!-- ============ WHITE SERVICE MARQUEE ============ -->
+<div class="ticker" aria-label="Services">
+  <div class="ticker-track" id="ticker"></div>
+</div>
+
+<!-- ============ STATS ============ -->
+<section class="stats-dark">
+  <div class="wrap stat-row">
+    <div class="stat-card reveal"><b><span data-count="7">0</span>+</b><span>Years of design experience</span></div>
+    <div class="stat-card reveal"><b><span data-count="100">0</span>+</b><span>Brands &amp; companies served</span></div>
+    <div class="stat-card reveal"><b><span data-count="80" id="projCount">0</span>+</b><span>Projects &amp; videos published</span></div>
+    <div class="stat-card reveal"><b><span data-count="6">0</span></b><span>Creative services under one roof</span></div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="eyebrow">Selected work</div><h2 class="h2">Featured projects</h2></div>
-      <a href="work.html" class="btn btn-outline">See all work →</a>
+<!-- ============ MY WORK ============ -->
+<div id="work" class="work-zone">
+  <div class="bg-word" aria-hidden="true">MY WORK</div>
+
+  <section class="show" data-cat="Brand Identity">
+    <div class="wrap show-head reveal">
+      <div class="num-eyebrow">01 · BRAND IDENTITY</div>
+      <h2>Brand Identity</h2>
+      <p class="serif-sub">From the first logo sketch to a full brand system.</p>
+      <p class="show-desc">Logos, colours, typography, stationery, signage and packaging — complete identities for real businesses.</p>
     </div>
-    <div class="grid" id="featured"></div>
-  </div>
-</section>
+    <div class="flow" data-source="cat:Brand Identity"></div>
+    <div class="wrap show-foot"><a class="more" href="work.html?cat=Brand%20Identity" data-cursor="Open">See all brand identity work →</a></div>
+  </section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head"><div><div class="eyebrow">Explore</div><h2 class="h2">Work by category</h2></div></div>
-    <div class="cats" id="catTiles"></div>
-  </div>
-</section>
+  <section class="show" data-cat="Social Media">
+    <div class="wrap show-head reveal">
+      <div class="num-eyebrow">02 · SOCIAL MEDIA CREATIVES</div>
+      <h2>Social Media Creatives</h2>
+      <p class="serif-sub">Scroll-stopping posts, carousels and Meta ads.</p>
+      <p class="show-desc">Campaign creatives for ISPs, restaurants, perfume, real estate, education and e-commerce brands — in Bangla, English and Russian.</p>
+    </div>
+    <div class="flow" data-source="cat:Social Media" data-limit="14"></div>
+    <div class="wrap show-foot"><a class="more" href="work.html?cat=Social%20Media" data-cursor="Open">See all social media work →</a></div>
+  </section>
 
+  <section class="show" data-cat="Print & Packaging">
+    <div class="wrap show-head reveal">
+      <div class="num-eyebrow">03 · PRINT &amp; PACKAGING</div>
+      <h2>Print &amp; Packaging</h2>
+      <p class="serif-sub">Designs that look just as good in your hand.</p>
+      <p class="show-desc">Posters, menus, company profiles, business cards, letterheads, shopping bags and print-ready packaging.</p>
+    </div>
+    <div class="flow" data-source="cat:Print & Packaging"></div>
+    <div class="wrap show-foot"><a class="more" href="work.html?cat=Print%20%26%20Packaging" data-cursor="Open">See all print work →</a></div>
+  </section>
+
+  <section class="show" data-cat="Logo Design">
+    <div class="wrap show-head reveal">
+      <div class="num-eyebrow">04 · LOGO DESIGN</div>
+      <h2>Logo Design</h2>
+      <p class="serif-sub">Simple marks with a clear idea behind them.</p>
+    </div>
+    <div class="logo-lane" id="logoLane"></div>
+    <div class="wrap show-foot"><a class="more" href="work.html?cat=Logo%20Design" data-cursor="Open">See all logos →</a></div>
+  </section>
+
+  <section class="show" id="webSection">
+    <div class="wrap show-head reveal">
+      <div class="num-eyebrow">05 · WEBSITE DESIGN</div>
+      <h2>Websites I Have Designed</h2>
+      <p class="serif-sub">Designed in Figma, built for real businesses.</p>
+      <p class="show-desc">Landing pages, brand sites and portfolios — modern, fast and made to convert.</p>
+    </div>
+    <div class="wrap stack" id="webStack"></div>
+  </section>
+
+  <section class="show">
+    <div class="wrap show-head reveal">
+      <div class="num-eyebrow">06 · AI VIDEO &amp; UGC</div>
+      <h2>AI-Generated Video</h2>
+      <p class="serif-sub">Cinematic product films without a film crew.</p>
+      <p class="show-desc">Product ads, launch reels and festive videos generated with AI and finished by hand. Hover or tap to play.</p>
+    </div>
+    <div class="phones" id="aiVideos"></div>
+  </section>
+
+  <section class="show">
+    <div class="wrap show-head reveal">
+      <div class="num-eyebrow">07 · MOTION &amp; REELS</div>
+      <h2>Motion, Reels &amp; Video Ads</h2>
+      <p class="serif-sub">Moving designs for brands in Bangladesh and abroad.</p>
+      <p class="show-desc">Motion graphics, motion posters and video ads for ISPs, restaurants and international clients.</p>
+    </div>
+    <div class="flow flow-video" data-source="videos:motion"></div>
+  </section>
+</div>
+
+<!-- ============ SERVICES ============ -->
 <section class="section sky">
   <div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">What I do</div><h2 class="h2">Design that grows your business</h2></div></div>
@@ -68,12 +142,20 @@
       <div class="svc reveal"><div class="num">01</div><h3>Logo &amp; Brand Identity</h3><p>Logos, colours, typography and brand guidelines.</p></div>
       <div class="svc reveal"><div class="num">02</div><h3>Social Media Design</h3><p>Scroll-stopping posts, ads and campaign creatives.</p></div>
       <div class="svc reveal"><div class="num">03</div><h3>Print &amp; Packaging</h3><p>Posters, menus, company profiles, business cards and packaging.</p></div>
-      <div class="svc reveal"><div class="num">04</div><h3>Video &amp; Reels</h3><p>Short promo videos and reels for social media.</p></div>
+      <div class="svc reveal"><div class="num">04</div><h3>Motion &amp; AI Video</h3><p>Motion graphics, reels, video ads and AI product films.</p></div>
       <div class="svc reveal"><div class="num">05</div><h3>Website Design &amp; Development</h3><p>Modern, fast websites designed in Figma and built for your business.</p></div>
     </div>
   </div>
 </section>
 
+<!-- ============ TOOLS ============ -->
+<section class="tools-sec">
+  <div class="wrap sec-head"><div><div class="eyebrow">Toolkit</div><h2 class="h2">Tools I work with</h2></div></div>
+  <div class="tool-lane"><div class="tool-track" id="toolsDesign"></div></div>
+  <div class="tool-lane reverse"><div class="tool-track" id="toolsVideo"></div></div>
+</section>
+
+<!-- ============ CLIENTS (hidden until logos are added) ============ -->
 <section class="section clients-sec" id="clientsSec" hidden>
   <div class="wrap">
     <div class="sec-head"><div><div class="eyebrow">Trusted by</div><h2 class="h2">Clients I’ve worked with</h2></div></div>
@@ -82,8 +164,13 @@
 </section>
 
 <footer id="footer"></footer>
+
+<div class="vmodal" id="vmodal"><video controls playsinline></video><button class="vm-close" aria-label="Close">✕</button></div>
+
 <script src="projects.js"></script>
+<script src="videos.js"></script>
 <script src="clients.js"></script>
 <script src="main.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

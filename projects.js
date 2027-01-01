@@ -125,4 +125,9 @@ const PROJECTS = [
   bh("Motion", "UGC Ad Campaign Reels", "https://www.behance.net/gallery/207654145/UGC-Ad-campaign-reels-II-Advertising-Agency-II", "7cb967207654145.Y3JvcCw1ODAsNDU0LDY2NSwyNzU.png")
 ];
 
-const CATEGORIES = ["Brand Identity", "Social Media", "Print & Packaging", "Logo Design", "UI/UX & Web", "Motion"];
+/* videos from videos.js also show on the Work page */
+if (typeof VIDEOS !== "undefined") {
+  VIDEOS.forEach(v => PROJECTS.push({ title: v.title, client: v.client, category: v.group === "ai" ? "AI Video & UGC" : "Motion", cover: v.poster, link: v.src, video: true }));
+}
+
+const CATEGORIES = ["Brand Identity", "Social Media", "Print & Packaging", "Logo Design", "UI/UX & Web", "Motion", "AI Video & UGC"];

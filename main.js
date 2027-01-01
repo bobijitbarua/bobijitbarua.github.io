@@ -18,7 +18,7 @@ if (navEl) {
   navEl.className = "nav";
   navEl.innerHTML = `
     <div class="wrap">
-      <a href="index.html" class="logo"><span class="mark"><img src="logo.svg" alt="" width="20" height="28"></span>Bobijit Barua</a>
+      <a href="index.html" class="logo"><span class="mark"><img src="logo.png" alt="Bobijit Barua logo" width="44" height="44"></span>Bobijit Barua</a>
       <nav class="nav-links" id="navLinks">
         ${items.map(([k,h,t]) => `<a href="${h}" class="${k===page?'active':''}">${t}</a>`).join("")}
       </nav>
@@ -40,7 +40,7 @@ if (footEl) {
       </div>
       <hr>
       <div class="foot-bottom">
-        <a href="index.html" class="logo"><span class="mark"><img src="logo.svg" alt="" width="20" height="28"></span>Bobijit Barua</a>
+        <a href="index.html" class="logo"><span class="mark"><img src="logo.png" alt="Bobijit Barua logo" width="44" height="44"></span>Bobijit Barua</a>
         <div class="socials">
           <a href="${LINKS.behance}" target="_blank" rel="noopener">Behance</a>
           <a href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
@@ -61,7 +61,7 @@ function cardHTML(p) {
   <a class="card reveal" href="${projectHref(p)}" ${ext ? 'target="_blank" rel="noopener"' : ""} data-cat="${esc(p.category)}">
     <div class="thumb">
       <img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">
-      <span class="badge">${ext ? "Behance ↗" : "Case study →"}</span>
+      <span class="badge">${p.video ? "Play video ▶" : ext ? "Behance ↗" : "Case study →"}</span>
     </div>
     <span class="tag">${esc(p.category)}${p.client ? " · " + esc(p.client) : ""}</span>
     <h3>${esc(p.title)}</h3>
@@ -150,9 +150,6 @@ if (clientGrid && typeof CLIENTS !== "undefined" && CLIENTS.length) {
   document.getElementById("clientsSec").hidden = false;
 }
 
-/* Counter on stats */
-const projCount = document.getElementById("projCount");
-if (projCount && hasProjects) projCount.textContent = PROJECTS.length + "+";
 
 /* ---- Contact form → opens email app with the message filled in ---- */
 const form = document.getElementById("contactForm");
@@ -163,6 +160,24 @@ if (form) {
     const subject = `New project: ${d.get("type")} — ${d.get("name")}`;
     const body = `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nProject type: ${d.get("type")}\n\n${d.get("message")}`;
     window.location.href = `mailto:${LINKS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
+/* ---- Glass cursor (desktop) ---- */
+if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+  const dot = document.createElement("div"), ring = document.createElement("div");
+  dot.className = "cur-dot"; ring.className = "cur-ring"; ring.innerHTML = "<b></b>";
+  document.body.append(dot, ring);
+  let mx = -100, my = -100, rx = -100, ry = -100;
+  addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; document.body.classList.add("cur-on"); dot.style.transform = `translate(${mx}px,${my}px)`; }, { passive: true });
+  document.addEventListener("mouseleave", () => document.body.classList.remove("cur-on"));
+  (function loop() { rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
+  document.addEventListener("mouseover", e => {
+    const lab = e.target.closest("[data-cursor]");
+    const hov = e.target.closest("a, button, .card, .cat, .shot, .phone, .svc, .client, .tool, input, textarea, select");
+    document.body.classList.toggle("cur-label", !!lab);
+    document.body.classList.toggle("cur-hover", !lab && !!hov);
+    ring.querySelector("b").textContent = lab ? lab.dataset.cursor : "";
   });
 }
 
