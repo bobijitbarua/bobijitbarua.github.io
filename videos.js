@@ -13,12 +13,12 @@ const VIDEOS = [
   { id: "ai-plusnet-2027",     group: "ai", title: "Happy New Year 2027", client: "Plusnet Communication", tag: "AI Festive Reel" },
 
   /* ---------- Motion, Reels & Video Ads ---------- */
-  { id: "mo-plusnet-buffering",    group: "motion", title: "Tired of Buffering?", client: "Plusnet Communication", tag: "Motion Reel" },
+  { id: "mo-special-biriyani",     group: "motion", title: "Special Chicken Biriyani", client: "Petuk Panda", tag: "Motion Poster" },
   { id: "mo-plusnet-wifi-tips",    group: "motion", title: "Wi-Fi Router Placement Tips", client: "Plusnet Communication", tag: "3D Motion" },
   { id: "ad-balloon-decor",        group: "motion", title: "Balloon Decor Packages", client: "Event decor client", tag: "Video Ad" },
   { id: "mo-dq-burger",            group: "motion", title: "Spicy Dynamite Burger", client: "Motion poster", tag: "Motion Poster" },
   { id: "mo-plusnet-refer",        group: "motion", title: "Refer & Earn ৳500", client: "Plusnet Communication", tag: "Motion Graphics" },
   { id: "ad-sacramento-realestate",group: "motion", title: "Sacramento Real Estate", client: "Real estate client · Russian market", tag: "Video Reel" },
-  { id: "mo-chicken-biriyani",     group: "motion", title: "Delicious Chicken Biriyani", client: "Petuk Panda", tag: "Motion Poster" },
-  { id: "mo-special-biriyani",     group: "motion", title: "Special Chicken Biriyani", client: "Petuk Panda", tag: "Motion Poster" }
+  { id: "mo-plusnet-buffering",    group: "motion", title: "Tired of Buffering?", client: "Plusnet Communication", tag: "Motion Reel" },
+  { id: "mo-chicken-biriyani",     group: "motion", title: "Delicious Chicken Biriyani", client: "Petuk Panda", tag: "Motion Poster" }
 ].map(v => ({ ...v, src: `video/${v.id}.mp4`, poster: `video/${v.id}.jpg` }));
