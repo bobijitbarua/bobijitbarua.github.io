@@ -66,15 +66,16 @@
         .map(p => ({ img: p.cover, title: p.title, sub: p.client || p.category, href: href(p), ext: !p.gallery }));
     } else if (src === "posts") {
       const POSTS = [
-        ["plusnet-freelancer", "Freelancer Package", "Plusnet Communication"], ["ew-2", "Exclusive World", "Perfume brand"],
-        ["plusnet-packages", "Internet Packages", "Plusnet Communication"], ["bdwash-post-1", "BD Wash", "Laundry service"],
-        ["plusnet-oxygen", "Oxygen Campaign", "Plusnet Communication"], ["ew-5", "Exclusive World", "Perfume brand"],
-        ["plusnet-halishahar", "Halishahar Launch", "Plusnet Communication"], ["bdwash-post-3", "BD Wash", "Laundry service"],
-        ["plusnet-career-200mbps", "Career 200 Mbps", "Plusnet Communication"], ["ew-7", "Exclusive World", "Perfume brand"],
-        ["plusnet-all-in-one", "All-in-One Package", "Plusnet Communication"], ["bdwash-eid", "Eid Greeting", "BD Wash"],
-        ["plusnet-vice-city", "Vice City Offer", "Plusnet Communication"], ["plusnet-retro-package", "Retro Package", "Plusnet Communication"]
+        ["pn-chatgaya", "শরর এক মাথাত্তুন — Chattogram", "Plusnet Communication"], ["pn-newspaper-100mbps", "Plusnet Times — 100 Mbps", "Plusnet Communication"],
+        ["pn-christmas", "Merry Christmas — Cable Tree", "Plusnet Communication"], ["ew-2", "Exclusive World", "Perfume brand"],
+        ["pn-neighbor-wifi", "Is Your Neighbour Using Your WiFi?", "Plusnet Communication"], ["pn-ctg-hut", "CTG Hut Movies", "Plusnet Communication"],
+        ["pn-all-in-one", "One Connection, Unlimited Speed", "Plusnet Communication"], ["bdwash-post-1", "BD Wash", "Laundry service"],
+        ["pn-mini-package", "Small Package, Super Speed", "Plusnet Communication"], ["pn-wifi-connect", "2G or 5G? WiFi Tips", "Plusnet Communication"],
+        ["pn-streaming", "No Buffering Twists", "Plusnet Communication"], ["ew-5", "Exclusive World", "Perfume brand"],
+        ["pn-every-moment", "24 Hours Support", "Plusnet Communication"], ["pn-loading", "Loading Till Month End?", "Plusnet Communication"],
+        ["pn-kids-tips", "Kids Online — 4 Safe Habits", "Plusnet Communication"], ["plusnet-freelancer", "Freelancer Package", "Plusnet Communication"]
       ];
-      const link = t => /plusnet/.test(t) ? "project.html?id=plusnet" : /ew-/.test(t) ? "project.html?id=exclusive-world" : "project.html?id=bd-wash";
+      const link = t => /plusnet|pn-/.test(t) ? "project.html?id=plusnet" : /ew-/.test(t) ? "project.html?id=exclusive-world" : "project.html?id=bd-wash";
       items = POSTS.map(([f, t, c]) => ({ img: `work/${f}.webp`, title: t, sub: c, href: link(f), ext: false }));
     } else if (src.startsWith("videos:")) {
       items = V.filter(v => v.group === src.slice(7)).map(v => ({ video: v.src, img: v.poster, title: v.title, sub: v.client, tag: v.tag }));

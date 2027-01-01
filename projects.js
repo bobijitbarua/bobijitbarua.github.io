@@ -53,9 +53,9 @@ const PROJECTS = [
     category: "Social Media",
     client: "Plusnet Communication (ISP)",
     desc: "Monthly social media campaigns for an internet service provider in Chittagong — package launches, area expansion, product features and seasonal creatives.",
-    cover: "work/plusnet-freelancer.webp",
-    gallery: ["freelancer","packages","halishahar","oxygen","mini-package","career-200mbps","all-in-one","cloud-storage","retro-package","vice-city","speed-tips","story-100mbps"]
-      .map(n => `work/plusnet-${n}.webp`)
+    cover: "work/pn-chatgaya.webp",
+    gallery: ["work/pn-chatgaya.webp", "work/pn-newspaper-100mbps.webp", "work/pn-christmas.webp", "work/pn-neighbor-wifi.webp", "work/pn-ctg-hut.webp", "work/pn-all-in-one.webp", "work/pn-mini-package.webp", "work/pn-wifi-connect.webp", "work/pn-streaming.webp", "work/pn-every-moment.webp", "work/pn-loading.webp", "work/pn-kids-tips.webp", "freelancer","packages","halishahar","oxygen","mini-package","career-200mbps","all-in-one","cloud-storage","retro-package","vice-city","speed-tips","story-100mbps"]
+      .map(n => n.includes("/") ? n : `work/plusnet-${n}.webp`)
   },
 
   /* ---------- Social Media ---------- */
