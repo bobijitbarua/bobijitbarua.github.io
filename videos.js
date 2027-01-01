@@ -10,7 +10,10 @@ const VIDEOS = [
   { id: "ai-spicy-noodles",    group: "ai", title: "Spicy Noodles", client: "Petuk Panda", tag: "AI Food Ad" },
   { id: "ugc-digital-marketing", group: "ugc", title: "Digital Marketing UGC Ad", client: "UGC Creator Ad", tag: "UGC Ad" },
   { id: "ai-plusnet-family",   group: "ugc", title: "Internet for the Whole Family", client: "Plusnet Communication", tag: "AI Visuals + Voiceover" },
+  { id: "ai-plusnet-billboard", group: "ai", title: "Something Big Is Coming", client: "Plusnet Communication", tag: "AI Billboard Reel" },
+  { id: "ai-plusnet-giftbox",   group: "ai", title: "The Big Gift Box", client: "Plusnet Communication", tag: "AI Teaser Reel" },
   { id: "ai-plusnet-surprise", group: "ai", title: "Surprise Package Reveal", client: "Plusnet Communication", tag: "AI Launch Reel" },
+  { id: "ai-plusnet-vr-movie", group: "ai", title: "Movies Without Tickets", client: "Plusnet Communication", tag: "AI Promo Reel" },
   { id: "ai-plusnet-2027",     group: "ai", title: "Happy New Year 2027", client: "Plusnet Communication", tag: "AI Festive Reel" },
 
   /* ---------- Motion, Reels & Video Ads ---------- */
