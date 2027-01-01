@@ -125,7 +125,7 @@ body.home{background:var(--night)}
 .w-badge{position:absolute;top:-14px;right:-14px;width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:800;box-shadow:0 10px 30px rgba(30,94,255,.6)}
 
 /* ---------- AI phones ---------- */
-.phones{margin-top:48px;display:flex;align-items:flex-start;gap:22px;overflow-x:auto;padding:10px max(24px,calc((100% - var(--wrap))/2)) 30px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.phones{margin-top:48px;display:flex;align-items:flex-start;justify-content:safe center;gap:22px;overflow-x:auto;padding:10px max(24px,calc((100% - var(--wrap))/2)) 30px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .phones::-webkit-scrollbar{display:none}
 .phone{flex:0 0 260px;scroll-snap-align:center;border-radius:28px;padding:8px;background:#0B1B3A;border:1px solid rgba(169,193,255,.22);transition:transform .4s,border-color .4s}
 .phone:hover{transform:translateY(-8px);border-color:rgba(127,166,255,.7)}

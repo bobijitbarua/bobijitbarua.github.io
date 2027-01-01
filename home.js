@@ -66,16 +66,19 @@
         .map(p => ({ img: p.cover, title: p.title, sub: p.client || p.category, href: href(p), ext: !p.gallery }));
     } else if (src === "posts") {
       const POSTS = [
-        ["pn-chatgaya", "শরর এক মাথাত্তুন — Chattogram", "Plusnet Communication"], ["pn-newspaper-100mbps", "Plusnet Times — 100 Mbps", "Plusnet Communication"],
-        ["pn-christmas", "Merry Christmas — Cable Tree", "Plusnet Communication"], ["ew-2", "Exclusive World", "Perfume brand"],
-        ["pn-neighbor-wifi", "Is Your Neighbour Using Your WiFi?", "Plusnet Communication"], ["pn-ctg-hut", "CTG Hut Movies", "Plusnet Communication"],
-        ["pn-all-in-one", "One Connection, Unlimited Speed", "Plusnet Communication"], ["bdwash-post-1", "BD Wash", "Laundry service"],
-        ["pn-mini-package", "Small Package, Super Speed", "Plusnet Communication"], ["pn-wifi-connect", "2G or 5G? WiFi Tips", "Plusnet Communication"],
-        ["pn-streaming", "No Buffering Twists", "Plusnet Communication"], ["ew-5", "Exclusive World", "Perfume brand"],
-        ["pn-every-moment", "24 Hours Support", "Plusnet Communication"], ["pn-loading", "Loading Till Month End?", "Plusnet Communication"],
-        ["pn-kids-tips", "Kids Online — 4 Safe Habits", "Plusnet Communication"], ["plusnet-freelancer", "Freelancer Package", "Plusnet Communication"]
+        ["pn-chatgaya", "শরর এক মাথাত্তুন", "Plusnet · Internet service"], ["pp-biriyani", "Super Delicious Biriyani", "Petuk Panda · Restaurant"],
+        ["sh-eid-1", "Eid Collection", "Shareek · Womenswear"], ["bd45-we-do-it", "We Do It For You", "BD Wash · Laundry"],
+        ["pn-newspaper-100mbps", "Plusnet Times — 100 Mbps", "Plusnet · Internet service"], ["pp-fried-rice", "Friday Special Fried Rice", "Petuk Panda · Restaurant"],
+        ["ev-dj-monica", "Bollywood Night", "DJ Monica · Event"], ["ew-2", "Blue Oudh", "Exclusive World · Perfume"],
+        ["pn-christmas", "Merry Christmas — Cable Tree", "Plusnet · Internet service"], ["sh-eid-3", "Eid Collection", "Shareek · Womenswear"],
+        ["bd45-services", "Laundry · Dry · Cleaning", "BD Wash · Laundry"], ["pp-breakfast", "Special Breakfast", "Petuk Panda · Restaurant"],
+        ["pn-neighbor-wifi", "Is Your Neighbour Using Your WiFi?", "Plusnet · Internet service"], ["bd45-laundry-date", "A Laundry Date", "BD Wash · Laundry"],
+        ["pn-ctg-hut", "CTG Hut Movies", "Plusnet · Internet service"], ["sh-eid-2", "Eid Collection", "Shareek · Womenswear"],
+        ["pp-lunch", "Lunch at the Office", "Petuk Panda · Restaurant"], ["pn-all-in-one", "One Connection, Unlimited Speed", "Plusnet · Internet service"],
+        ["ew-5", "Exclusive World", "Exclusive World · Perfume"], ["bd45-stress", "Goodbye Laundry Stress", "BD Wash · Laundry"],
+        ["pn-mini-package", "Small Package, Super Speed", "Plusnet · Internet service"], ["pn-wifi-connect", "2G or 5G? WiFi Tips", "Plusnet · Internet service"]
       ];
-      const link = t => /plusnet|pn-/.test(t) ? "project.html?id=plusnet" : /ew-/.test(t) ? "project.html?id=exclusive-world" : "project.html?id=bd-wash";
+      const link = t => /plusnet|pn-/.test(t) ? "project.html?id=plusnet" : /ew-/.test(t) ? "project.html?id=exclusive-world" : /bd/.test(t) ? "project.html?id=bd-wash" : "work.html?cat=Social%20Media";
       items = POSTS.map(([f, t, c]) => ({ img: `work/${f}.webp`, title: t, sub: c, href: link(f), ext: false }));
     } else if (src.startsWith("videos:")) {
       items = V.filter(v => v.group === src.slice(7)).map(v => ({ video: v.src, img: v.poster, title: v.title, sub: v.client, tag: v.tag }));
